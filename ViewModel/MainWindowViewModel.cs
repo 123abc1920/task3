@@ -55,7 +55,7 @@ public class MainViewModel : ViewModelBase
     }
 
     public Operator Operator;
-    public World world;
+    public World World { get; set; }
 
     public CvadroCommand RunStopCommand { get; set; }
     public CvadroCommand RunNewCommand { get; set; }
@@ -77,7 +77,7 @@ public class MainViewModel : ViewModelBase
         this.Log = new Log();
         this.MainCvadro = new CvadroObj(Size / 2, Size / 2, Log);
         this.Operator = new Operator(this.MainCvadro, Log);
-        this.world = new World(new ObstacleFactory(), Size);
+        this.World = new World(new ObstacleFactory(), Size);
 
         setBaseParams();
         initTimers();
@@ -136,8 +136,8 @@ public class MainViewModel : ViewModelBase
                         var startTime = DateTime.Now;
 
                         mainCvadro.move();
-                        world.move(mainCvadro.Condition.Direction);
-                        Operator.move(world.getVisibleObstacle(Size));
+                        World.move(mainCvadro.Condition.Direction);
+                        Operator.move(World.getVisibleObstacle(Size));
 
                         var elapsed = (DateTime.Now - startTime).Milliseconds;
                         var delay = MOVE_FPS - elapsed;
@@ -162,7 +162,7 @@ public class MainViewModel : ViewModelBase
 
         if (this.mainCvadro.Condition.GPS == true)
         {
-            this.world.drawObstacles(canvas);
+            this.World.drawObstacles(canvas);
         }
 
         this.mainCvadro.drawCvadro(canvas);

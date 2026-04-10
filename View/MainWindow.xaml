@@ -98,6 +98,16 @@
                 Margin="5"
                 Command="{Binding RunNewCommand}"
                 Content="Заново" />
+            <TextBlock Margin="0,5" Text="Максимально возможное число новых препятствий: " />
+            <TextBlock Margin="0,5" Text="{Binding World.Max_obstacles_count_in_row}" />
+            <Slider
+                Width="200"
+                Margin="0,5"
+                IsSnapToTickEnabled="True"
+                Maximum="6"
+                Minimum="1"
+                TickFrequency="1"
+                Value="{Binding World.Max_obstacles_count_in_row}" />
         </StackPanel>
     </Grid>
 </Window>

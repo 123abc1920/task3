@@ -4,7 +4,7 @@ using System.Windows.Shapes;
 
 namespace Cvadro.Model;
 
-public class World
+public class World : INotifyable
 {
     public List<Obstacle> obstacles = new List<Obstacle>();
 
@@ -19,7 +19,21 @@ public class World
     private const int MIN_OBSTACLES_COUNT = 10;
     private const int MAX_OBSTACLES_COUNT = 20;
     private const int MIN_OBSTACLES_COUNT_IN_ROW = 0;
-    private const int MAX_OBSTACLES_COUNT_IN_ROW = 5;
+
+    private int _max_obstacles_count_in_row = 5;
+    public int Max_obstacles_count_in_row
+    {
+        get => _max_obstacles_count_in_row;
+        set
+        {
+            if (value != _max_obstacles_count_in_row)
+            {
+                _max_obstacles_count_in_row = value;
+                OnPropertyChanged(nameof(Max_obstacles_count_in_row));
+            }
+        }
+    }
+
     private const int MAX = 100;
     private static readonly int[] CREATE_NEW_OBSTACLE = { 8, 40, 67 };
 
@@ -94,7 +108,7 @@ public class World
         var create = random.Next(MAX);
         if (CREATE_NEW_OBSTACLE.Contains(create) == true)
         {
-            var count = random.Next(MIN_OBSTACLES_COUNT_IN_ROW, MAX_OBSTACLES_COUNT_IN_ROW);
+            var count = random.Next(MIN_OBSTACLES_COUNT_IN_ROW, Max_obstacles_count_in_row);
             for (int i = 0; i < count; i++)
             {
                 if (direction is TopDirection)
