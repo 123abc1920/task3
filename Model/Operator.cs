@@ -49,7 +49,7 @@ public class Operator
             )
             {
                 this.cvadro.Condition.Direction = this.cvadro.Condition.Direction.getNext();
-                this.log.AddText("Оператор повернул чтобы обойти препятствие.");
+                this.log.AddText("Оператор отклонился от цели, чтобы обойти препятствие.");
                 return;
             }
         }
@@ -78,7 +78,7 @@ public class Operator
                 purpose = new LeftDirection();
             }
 
-            this.log.AddText($"Оператор сменил направление на {purpose.Text}");
+            this.log.AddText($"Оператор сменил целевое направление на {purpose.Text}.");
         }
     }
 

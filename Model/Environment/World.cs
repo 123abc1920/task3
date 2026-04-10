@@ -57,7 +57,9 @@ public class World : INotifyable
             return;
         }
 
-        foreach (var obstacle in obstacles)
+        var obstaclesCopy = this.obstacles.ToList();
+
+        foreach (Obstacle obstacle in obstaclesCopy)
         {
             Point position = obstacle.pos;
             double width = obstacle.Width;
